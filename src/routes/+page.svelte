@@ -9,7 +9,7 @@
 
 	async function search() {
 		if (!keyword) return;
-
+        searched = true; 
 		const response = await fetch(
 			`https://collectionapi.metmuseum.org/public/collection/v1/search?hasImages=true&q=${encodeURIComponent(keyword)}`
 		);
@@ -22,6 +22,9 @@
 
 		if (data.objectIDs && data.objectIDs.length > 0) {
 	        const ids = data.objectIDs.slice(0, 10);
+
+// Fetch first 10 objects so we can display their titles.
+// Based on examples from SvelteKit documentation.
 
 	        const items = await Promise.all(
 		        ids.map(async (id: number) => {
